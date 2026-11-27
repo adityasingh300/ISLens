@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ISLVision" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#0097A7</item>
+        <item name="colorPrimaryVariant">#006978</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#00E5FF</item>
+        <item name="colorOnSecondary">#0A0A0F</item>
+        <item name="android:statusBarColor">#E2EAF4</item>
+        <item name="android:navigationBarColor">#F0F4F8</item>
+
+        <item name="islBgScreen">#F0F4F8</item>
+        <item name="islBgCard">#FFFFFF</item>
+        <item name="islTextPrimary">#0D1B2A</item>
+        <item name="islTextSecondary">#2C3E50</item>
+        <item name="islTextLabel">#6B7C93</item>
+        <item name="islTextHint">#80000000</item>
+        <item name="islDivider">#20000000</item>
+        <item name="islBanner">#0D0097A7</item>
+    </style>
+
+    <style name="SplashTheme" parent="Theme.ISLVision">
+        <item name="android:windowBackground">@color/dark_bg</item>
+        <item name="android:statusBarColor">@color/dark_bg</item>
+        <item name="android:navigationBarColor">@color/dark_bg</item>
+    </style>
+
+    <style name="GoldRatingBar" parent="Widget.AppCompat.RatingBar">
+        <item name="colorControlNormal">#40888888</item>
+        <item name="colorControlActivated">#FFD700</item>
+    </style>
+</resources>

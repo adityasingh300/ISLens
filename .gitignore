@@ -1,0 +1,35 @@
+# Android / Gradle
+*.apk
+*.aab
+*.ap_
+*.dex
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Keystores / secrets
+*.jks
+*.keystore
+.env
+
+# Node / Web Studio
+node_modules/
+data/
+npm-debug.log*
+
+# Python ML caches & checkpoints
+__pycache__/
+*.pyc
+*.h5
+training_state.json
+TheFinalDataSet/
+
+# OS
+.DS_Store
+Thumbs.db

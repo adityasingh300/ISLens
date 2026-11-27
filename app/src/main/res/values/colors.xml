@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="transparent">#00000000</color>
+    <color name="cyan_accent">#00E5FF</color>
+    <color name="teal_accent">#0097A7</color>
+    <color name="dark_bg">#0A0A0F</color>
+    <color name="dark_card">#1A1A2E</color>
+    <color name="light_bg">#F0F4F8</color>
+    <color name="light_card">#FFFFFF</color>
+    <color name="emerald">#00C853</color>
+    <color name="orange">#FF9800</color>
+    <color name="danger">#D50000</color>
+    <color name="indigo">#7C4DFF</color>
+    <color name="cobalt">#2979FF</color>
+</resources>

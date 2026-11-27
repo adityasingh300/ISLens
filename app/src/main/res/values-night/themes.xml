@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ISLVision" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#00E5FF</item>
+        <item name="colorPrimaryVariant">#0097A7</item>
+        <item name="colorOnPrimary">#0A0A0F</item>
+        <item name="colorSecondary">#00C853</item>
+        <item name="colorOnSecondary">#0A0A0F</item>
+        <item name="android:statusBarColor">#0A0A0F</item>
+        <item name="android:navigationBarColor">#0A0A0F</item>
+
+        <item name="islBgScreen">#0A0A0F</item>
+        <item name="islBgCard">#1A1A2E</item>
+        <item name="islTextPrimary">#FFFFFF</item>
+        <item name="islTextSecondary">#C0C8FF</item>
+        <item name="islTextLabel">#8A94B8</item>
+        <item name="islTextHint">#40FFFFFF</item>
+        <item name="islDivider">#20FFFFFF</item>
+        <item name="islBanner">#0D00E5FF</item>
+    </style>
+</resources>

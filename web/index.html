@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISLens — Real-Time Indian Sign Language AI Studio</title>
+  <link rel="stylesheet" href="/css/islens.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">🤟</div>
+      <div>
+        <div class="brand-title"><span class="accent">ISL</span><span>ens</span> <span class="live-pill">● LIVE</span></div>
+        <div class="brand-sub">Real-Time Indian Sign Language AI · Companion Web Studio</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Primary Views">
+      <button class="tab-btn active" data-tab="studio">🎥 Live Studio</button>
+      <button class="tab-btn" data-tab="guide">🔤 A–Z Guide</button>
+      <button class="tab-btn" data-tab="gallery">📱 App &amp; Model</button>
+      <button class="tab-btn" data-tab="history">📜 History <span id="historyBadge" class="count-badge">0</span></button>
+    </nav>
+
+    <div class="topbar-actions">
+      <a class="playstore-pill" href="https://play.google.com/store/apps/details?id=com.islvision.islens&hl=en_IN" target="_blank" rel="noopener noreferrer">
+        ▶ Live on Google Play
+      </a>
+      <button id="themeToggleBtn" class="icon-btn" title="Switch Theme" aria-label="Switch Theme">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: LIVE STUDIO -->
+    <section id="tab-studio" class="tab-panel active">
+      <div class="studio-grid">
+        <!-- Left: Camera / 21-Point MediaPipe Hand Landmark Viewport -->
+        <div class="card viewport-card">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">MEDIA-PIPE + MOBILENETV2 PIPELINE</span>
+              <h2>Vision &amp; 21-Keypoint Hand Simulator</h2>
+            </div>
+            <div class="row-actions">
+              <button id="webcamBtn" class="chip-btn">📷 Start Webcam</button>
+              <button id="mirrorBtn" class="chip-btn" title="Mirror Feed">🪞 Mirror</button>
+            </div>
+          </div>
+
+          <div class="vision-stage">
+            <video id="webcamVideo" autoplay playsinline muted class="hidden"></video>
+            <canvas id="landmarkCanvas" width="640" height="440"></canvas>
+            <div class="stage-overlay-top">
+              <span id="pipelineModeBadge" class="status-chip">Interactive 21-Landmark Simulator</span>
+              <span id="frameQuorumBadge" class="status-chip cyan">Frames: 0 / 7</span>
+            </div>
+            <div class="stage-overlay-bottom">
+              <span>✋ Right-hand ROI normalization · 224×224×3 TFLite Input</span>
+            </div>
+          </div>
+
+          <div class="pad-header">
+            <span class="eyebrow">SIGN PAD (CLICK ANY LETTER TO STREAM 7 FRAMES OR SPELL DEMO)</span>
+            <div class="row-actions">
+              <button class="mini-btn" data-demo="HELLO">Demo: HELLO</button>
+              <button class="mini-btn" data-demo="GOOD">Demo: GOOD</button>
+              <button class="mini-btn" data-demo="YES">Demo: YES</button>
+            </div>
+          </div>
+          <div id="signPad" class="sign-pad" aria-label="26 ISL Alphabet Sign Buttons"></div>
+        </div>
+
+        <!-- Right: Mobile-Mirrored Detection + Translator + Action Dock -->
+        <div class="right-stack">
+          <div class="card detected-card">
+            <div class="detected-left">
+              <span class="eyebrow">DETECTED SIGN</span>
+              <div id="detectedSign" class="big-letter">--</div>
+            </div>
+            <div class="detected-right">
+              <div class="conf-row">
+                <span id="confidenceLabel" class="conf-text">Ready</span>
+                <button id="autoDetectBtn" class="chip-btn small">AUTO: OFF</button>
+              </div>
+              <div class="progress-track">
+                <div id="confidenceBarFill" class="progress-fill" style="width: 0%"></div>
+              </div>
+              <div class="hint-small">Confidence threshold ≥ 85% · Quorum 5/7 frames</div>
+            </div>
+          </div>
+
+          <div class="card builder-card">
+            <div class="lang-bar">
+              <button id="swapLangBtn" class="icon-btn" title="Swap English ↔ Target Language">⇄</button>
+              <select id="languageSelect" aria-label="Select Target Language"></select>
+              <span id="translateStatus" class="lang-tag">en</span>
+            </div>
+
+            <div class="tip-banner">✋ Use RIGHT HAND in good lighting for highest landmark stability</div>
+
+            <div class="text-block">
+              <div class="block-head">
+                <span class="eyebrow">CURRENT WORD</span>
+                <button id="speakWordBtn" class="speak-pill green" title="Speak Word">🔊 Speak Word</button>
+              </div>
+              <div id="wordDisplay" class="display-word" data-placeholder="Spelling here..."></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="text-block">
+              <div class="block-head">
+                <span class="eyebrow">SENTENCE &amp; TRANSLATION</span>
+                <div class="row-actions">
+                  <button id="saveSentenceBtn" class="chip-btn orange" title="Save to History">💾 Save</button>
+                  <button id="copySentenceBtn" class="chip-btn" title="Copy Text">📋 Copy</button>
+                  <button id="speakSentenceBtn" class="speak-pill blue" title="Speak Sentence">🔊 Speak</button>
+                </div>
+              </div>
+              <div id="sentenceDisplay" class="display-sentence" data-placeholder="Your sentence appears here..."></div>
+              <div id="translatedDisplay" class="display-translation hidden"></div>
+            </div>
+
+            <div class="action-dock">
+              <button id="detectFrameBtn" class="fab-btn emerald">📸 Detect</button>
+              <button id="backspaceBtn" class="fab-btn orange">⌫ Delete</button>
+              <button id="addWordBtn" class="fab-btn cobalt">➕ Add Word</button>
+              <button id="clearAllBtn" class="fab-btn danger">✕ Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: A-Z GUIDE -->
+    <section id="tab-guide" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">INDIAN SIGN LANGUAGE REFERENCE</span>
+            <h2>Complete 26 Alphabet Signs (A–Z)</h2>
+          </div>
+          <input id="guideSearchInput" class="search-input" type="search" placeholder="Filter letter or posture tip..." />
+        </div>
+        <div id="guideGrid" class="guide-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: APP GALLERY & MODEL CARD -->
+    <section id="tab-gallery" class="tab-panel">
+      <div class="gallery-top">
+        <div class="card">
+          <span class="eyebrow">PRODUCTION ANDROID RELEASE</span>
+          <h2>ISLens on Google Play Store</h2>
+          <p class="muted">
+            Built with Java, CameraX, TensorFlow Lite (MobileNetV2), and Google MediaPipe Hand Landmarker.
+            Package ID: <code>com.islvision.islens</code> · Min SDK 24 · Target SDK 35.
+          </p>
+          <div class="row-actions" style="margin-top: 12px;">
+            <a class="playstore-cta" href="https://play.google.com/store/apps/details?id=com.islvision.islens&hl=en_IN" target="_blank" rel="noopener noreferrer">
+              Install ISLens on Google Play ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow">ON-DEVICE MODEL INSPECTOR</span>
+          <h2>Bundled AI Assets</h2>
+          <div id="modelStats" class="model-stats">Loading model metadata...</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 18px;">
+        <span class="eyebrow">MOBILE APP SCREENSHOTS</span>
+        <h2>Android Material 3 Screens</h2>
+        <div class="screenshots-grid">
+          <figure><img src="/screenshots/ISL-Image-4.png" alt="Live Detection Screen" loading="lazy" /><figcaption>Live Sign Detection</figcaption></figure>
+          <figure><img src="/screenshots/ISL-Image-3.png" alt="Sentence History Screen" loading="lazy" /><figcaption>Sentence History</figcaption></figure>
+          <figure><img src="/screenshots/ISL-image-5.png" alt="ISL Alphabet Reference" loading="lazy" /><figcaption>ISL Alphabet Chart</figcaption></figure>
+          <figure><img src="/screenshots/ISL-Image-23.png" alt="Guide Screen" loading="lazy" /><figcaption>Interactive Guide</figcaption></figure>
+          <figure><img src="/screenshots/ISL-Image-66.png" alt="Settings Screen" loading="lazy" /><figcaption>Theme &amp; Audio Settings</figcaption></figure>
+          <figure><img src="/screenshots/ISL-Image-111.png" alt="App Overview" loading="lazy" /><figcaption>Play Store Showcase</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SENTENCE HISTORY -->
+    <section id="tab-history" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">LOCAL ARCHIVE</span>
+            <h2>Saved Sentences &amp; Translations</h2>
+          </div>
+          <div class="row-actions">
+            <input id="historySearchInput" class="search-input" type="search" placeholder="Search saved sentences..." />
+            <button id="exportHistoryBtn" class="chip-btn">⬇ Export .txt</button>
+            <button id="clearHistoryBtn" class="chip-btn danger-outline">🗑 Clear All</button>
+          </div>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Built by <strong>Aditya Kumar</strong> (<a href="https://github.com/adityasingh300" target="_blank" rel="noopener noreferrer">@adityasingh300</a>) · Accessibility &amp; Sign AI</span>
+    <span id="toastRegion" class="toast" aria-live="polite"></span>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

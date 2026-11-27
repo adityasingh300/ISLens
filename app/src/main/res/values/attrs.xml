@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="islBgScreen" format="color|reference" />
+    <attr name="islBgCard" format="color|reference" />
+    <attr name="islTextPrimary" format="color|reference" />
+    <attr name="islTextSecondary" format="color|reference" />
+    <attr name="islTextLabel" format="color|reference" />
+    <attr name="islTextHint" format="color|reference" />
+    <attr name="islDivider" format="color|reference" />
+    <attr name="islBanner" format="color|reference" />
+</resources>

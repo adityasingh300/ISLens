@@ -1,0 +1,15 @@
+{
+  "name": "islens-studio",
+  "version": "2.1.0",
+  "description": "ISLens — Real-Time Indian Sign Language Recognition Companion Web Studio & Android Project",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/islens.test.js"
+  },
+  "author": "Aditya Kumar <singh.adityakumar8318@gmail.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
